@@ -38,7 +38,7 @@ LLM нужен только для:
 
 | Где задать | Рекомендация |
 |------------|--------------|
-| `.cursor/agents/skald.md` → `model:` | **`claude-opus-4-6`** (дефолт репо) |
+| `.cursor/agents/skald.md` → `model:` | **`claude-opus-4-8-thinking-low`** (дефолт репо) |
 | Вызов `Task(skald, model: …)` | тот же slug; перекрывает frontmatter |
 | Хост Writer | **другая** модель (`inherit` / sonnet / …) — cross-model |
 

@@ -44,7 +44,7 @@ python3 scripts/skald_inline.py \
 ```text
 после успешного publish
   → python3 scripts/skald_trigger_gate.py -o /tmp/skald-trigger.json
-  → if should_run: Task(skald, model: claude-opus-4-6) mode=corpus
+  → if should_run: Task(skald, model: claude-opus-4-8-thinking-low) mode=corpus
   → пишет только proposals.json
   → python3 scripts/skald_trigger_gate.py --record-corpus
   → fail CORPUS ≠ BLOCKER статьи
@@ -54,7 +54,7 @@ python3 scripts/skald_inline.py \
 
 Отключить: `EXCALIBUR_SKALD_CORPUS=0`.
 
-**Модель CORPUS / reading_feel:** см. [CONFIG.md § Model](CONFIG.md) — дефолт `claude-opus-4-6` (cross-model ≠ Writer).
+**Модель CORPUS / reading_feel:** см. [CONFIG.md § Model](CONFIG.md) — дефолт `claude-opus-4-8-thinking-low` (cross-model ≠ Writer).
 
 ## Рендер правил в промпт Writer
 
@@ -69,7 +69,7 @@ python3 scripts/render_editorial_rules.py \
 ## Cursor Task
 
 ```text
-Task(skald, model: claude-opus-4-6)
+Task(skald, model: claude-opus-4-8-thinking-low)
 mode: corpus | inline
 article_dir / articles_dir: …
 oe_source: <host-oe-id>

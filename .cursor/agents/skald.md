@@ -1,14 +1,14 @@
 ---
 name: skald
 description: "Skald — living-prose judge + ban-factory. Modes: inline | corpus. Task."
-model: claude-opus-4-6
+model: claude-opus-4-8-thinking-low
 readonly: false
 background: false
 ---
 
 # Skald — Cursor agent (Excalibur-compatible)
 
-**Language:** Russian · **Call:** `Task(skald, model: claude-opus-4-6)`  
+**Language:** Russian · **Call:** `Task(skald, model: claude-opus-4-8-thinking-low)`  
 **Modes:** `inline` | `corpus` | `rule-merge` | `article`  
 **Contract docs:** `docs/INTEGRATION.md`, `docs/ADAPTERS.md`, `docs/ANTI-COLLAPSE.md`, `docs/CONFIG.md` (§ Model)
 
@@ -27,7 +27,7 @@ CORE: living criteria · reading_feel · scan · scorecard
 1. CORPUS writes **only** `proposals.json` (`proposed`), never `rules.json`.
 2. Promotion `proposed → accepted` = **operator only**.
 3. INLINE does not rewrite HTML; returns `rewrite_hints` to host Writer.
-4. Cross-model: reading_feel judge ≠ Writer model — default **`claude-opus-4-6`** (pin in agent + Task).
+4. Cross-model: reading_feel judge ≠ Writer model — default **`claude-opus-4-8-thinking-low`** (pin in agent + Task).
 5. No host secrets, shop URLs, or credentials in Skald artifacts.
 
 ## Corpus algorithm (short)
