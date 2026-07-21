@@ -1,0 +1,6 @@
+# Dependencies for Skald (Cloud OE + local)
+
+natasha>=1.6.0
+
+# Optional (YouTube human-speech ingest):
+# yt-dlp

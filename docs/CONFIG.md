@@ -1,0 +1,63 @@
+# Конфигурация Skald
+
+## Зависимости
+
+```bash
+pip install -r requirements.txt   # natasha — живостный датчик
+pip install yt-dlp                # только для skald_yt_ingest.py
+```
+
+**Главред (Glvrd API)** — не требуется. Если появится клиент у хоста, это sanity-only сенсор, не блокер.
+
+## Переменные окружения
+
+| Env | Смысл |
+|-----|--------|
+| `EXCALIBUR_SKALD_INLINE=0` | выключить INLINE в хост-gates (если хост читает) |
+| `EXCALIBUR_SKALD_CORPUS=0` | выключить CORPUS soft hop / trigger |
+| `EXCALIBUR_SKALD_ALLOW_GIT=yes` | разрешить durable git норм (редко; по умолчанию нет) |
+
+Имена с префиксом `EXCALIBUR_` совместимы с экосистемой Excalibur; хост может маппить свои.
+
+## Пороги (A3 / датчики)
+
+В `data/skald-state.json`:
+
+```json
+{
+  "min_articles": 7,
+  "min_days": 7,
+  "articles_at_last_corpus": 0,
+  "last_corpus_at": null
+}
+```
+
+INLINE CLI:
+
+| Флаг | Default | Смысл |
+|------|---------|--------|
+| `--verbless-p75` | ~0.30 | порог verbless_share |
+| `--long-ratio-p90` | 0.135 | доля длинных предложений |
+| `--listish-p90` | 15.4 | списки на 1k слов |
+| `--scope-mode` | `heuristic` | raw \| heuristic \| llm \| hybrid |
+
+## Пути по умолчанию (в этом репо)
+
+| Путь | Назначение |
+|------|------------|
+| `editorial-rules/rules.json` | действующие (accepted) — у хоста свой файл |
+| `editorial-rules/proposals.json` | кандидаты CORPUS |
+| `data/articles/` | корпус HTML |
+| `data/typical-errors-log.md` | лог INLINE |
+| `data/anomaly-queue.md` | ANOM CORPUS |
+| `data/human-gold/` | человеческие якоря |
+| `data/yt-ingest/` | сырьё YouTube (не auto-promote) |
+| `data/skald-state.json` | trigger state |
+
+Хост-OE подставляет свои абсолютные/относительные пути через CLI-флаги.
+
+## Natasha (НН)
+
+Нужна для `verbless_prose` / syntax. Без неё INLINE/CORPUS scan + regex-штампы работают; живостный датчик пропускается.
+
+Первый запуск может скачать модели Navec/Slovnet (нужен сеть в Cloud VM).

@@ -1,0 +1,11 @@
+{
+  "min_articles": 7,
+  "min_days": 7,
+  "last_corpus_at": null,
+  "articles_at_last_corpus": 0,
+  "last_run": null,
+  "status": "ready",
+  "production_oe": true,
+  "adapters": ["corpus", "inline"],
+  "note": "Copy to data/skald-state.json. Host OE updates via skald_trigger_gate.py --record-corpus."
+}

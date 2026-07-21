@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Editorial rule (Скальд registry)",
+  "description": "Одно редакторское правило живого слога. Источник правды для OE (accepted) и Скальда (proposals).",
+  "type": "object",
+  "required": ["id", "title", "scope", "status", "do", "since"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^[A-Z]{2,4}-[0-9]{2,}$", "description": "напр. IC-01, G15" },
+    "title": { "type": "string" },
+    "scope": {
+      "type": "array",
+      "items": { "enum": ["writer", "social", "dzen", "all"] },
+      "minItems": 1
+    },
+    "channels": {
+      "type": "array",
+      "items": { "enum": ["blog", "telegram", "vk", "max", "dzen", "all"] }
+    },
+    "status": { "enum": ["accepted", "proposed", "archived"] },
+    "do": { "type": "string", "description": "как надо" },
+    "dont": { "type": "string", "description": "как нельзя" },
+    "detector": {
+      "type": "object",
+      "properties": {
+        "error_type": { "type": "string" },
+        "gate": { "enum": ["reading_feel", "voice_gate", "social_voice_gate", "corpus_scan", "none"] }
+      }
+    },
+    "evidence": { "type": "array", "items": { "type": "string" } },
+    "added_by": { "enum": ["skald", "operator", "voice", "fixer"] },
+    "since": { "type": "string", "format": "date" },
+    "supersedes": { "type": "array", "items": { "type": "string" } },
+    "canon_ref": { "type": "string", "description": "ссылка на нарратив в EDITORIAL/док" },
+    "version": { "type": "integer", "minimum": 1 }
+  }
+}

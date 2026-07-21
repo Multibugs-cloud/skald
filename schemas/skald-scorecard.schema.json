@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SkaldScorecard",
+  "type": "object",
+  "required": ["gate", "mode", "reading_feel", "axes", "anti_perplexity", "generated_at"],
+  "properties": {
+    "gate": { "const": "skald_scorecard" },
+    "mode": { "enum": ["corpus", "rule-merge", "article"] },
+    "topic_id": { "type": ["string", "null"] },
+    "article_dir": { "type": ["string", "null"] },
+    "reading_feel": {
+      "type": "object",
+      "required": ["felt", "broke_human", "keep"],
+      "properties": {
+        "felt": {
+          "type": "string",
+          "description": "2–4 предложения от лица читателя мастерской"
+        },
+        "broke_human": {
+          "type": "string",
+          "description": "Что ломает человечность"
+        },
+        "keep": {
+          "type": "string",
+          "description": "Что уже живо — не «лечить»"
+        },
+        "wanted_rule": {
+          "type": ["string", "null"],
+          "description": "Одна норма в стиле EDITORIAL, если паттерн повторится"
+        }
+      }
+    },
+    "axes": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "score", "quote"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1, "maximum": 7 },
+          "name": { "type": "string" },
+          "score": { "type": ["integer", "null"], "minimum": 0, "maximum": 5 },
+          "quote": { "type": "string" },
+          "source_url": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "anti_perplexity": {
+      "type": "object",
+      "description": "R5 · H4 guard: машинные метрики — датчики, не цель. Судья подтверждает, что вердикт не гнался за низким баллом (self-preference / Goodhart).",
+      "required": ["machine_sensors_advisory_only", "low_metric_is_not_goal", "judge_not_gamed_note"],
+      "properties": {
+        "machine_sensors_advisory_only": {
+          "const": true,
+          "description": "drain / verbless / corpus-distance / Главред.ру — advisory, не KPI"
+        },
+        "low_metric_is_not_goal": {
+          "const": true,
+          "description": "низкий drain/verbless/distance и высокий балл Главред.ру НЕ являются целью (§10, H4)"
+        },
+        "glavred_is_sanity_only": {
+          "type": "boolean",
+          "default": true,
+          "description": "балл Главред.ру — sanity-check, не gate (G17)"
+        },
+        "judge_not_gamed_note": {
+          "type": "string",
+          "description": "1–2 фразы судьи: вердикт вынесен по живости/якорям, не ради снижения машинного балла"
+        }
+      }
+    },
+    "skald_score": { "type": ["number", "null"] },
+    "sensor_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "cycles": { "type": "integer", "minimum": 0, "maximum": 3 },
+    "generated_at": { "type": "string" }
+  }
+}
