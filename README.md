@@ -26,7 +26,7 @@ INLINE → typical-errors-log
 > Не самообучающийся писатель. Банит свои штампы, сверяет с человеческим якорем.  
 > Подробно: [docs/ANTI-COLLAPSE.md](docs/ANTI-COLLAPSE.md).
 
-Краткий one-pager: [design/skald-presentation.html](design/skald-presentation.html).
+Краткий one-pager (без бренда хоста): [design/skald-presentation.html](design/skald-presentation.html).
 
 ## Для кого
 
