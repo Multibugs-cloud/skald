@@ -7,7 +7,15 @@ pip install -r requirements.txt   # natasha — живостный датчик
 pip install yt-dlp                # только для skald_yt_ingest.py
 ```
 
-**Главред (Glvrd API)** — не требуется. Если появится клиент у хоста, это sanity-only сенсор, не блокер.
+**Оригиналы репозиториев (не искать вручную):** [docs/DEPENDENCIES.md](DEPENDENCIES.md)
+
+| Стек | Статус в Skald | Быстрая ссылка |
+|------|----------------|----------------|
+| Natasha (НН) | нужна для `verbless_prose` | https://github.com/natasha/natasha |
+| Главред API | опц., sanity-only, **не KPI** | https://github.com/shvetsgroup/glvrd-http-api · https://glvrd.ru/ |
+| yt-dlp | опц., YouTube ingest | https://github.com/yt-dlp/yt-dlp |
+
+**Главред** не требуется для работы INLINE/CORPUS. Если появится клиент у хоста — только sanity-сенсор, не блокер.
 
 ## Переменные окружения
 
@@ -59,5 +67,8 @@ INLINE CLI:
 ## Natasha (НН)
 
 Нужна для `verbless_prose` / syntax. Без неё INLINE/CORPUS scan + regex-штампы работают; живостный датчик пропускается.
+
+- Пакет: https://github.com/natasha/natasha  
+- razdel / slovnet / navec / yargy — см. [DEPENDENCIES.md](DEPENDENCIES.md)
 
 Первый запуск может скачать модели Navec/Slovnet (нужен сеть в Cloud VM).

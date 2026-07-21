@@ -1,6 +1,17 @@
 # Dependencies for Skald (Cloud OE + local)
+#
+# Natasha stack (оригинал: https://github.com/natasha/natasha
+#   razdel https://github.com/natasha/razdel
+#   slovnet https://github.com/natasha/slovnet
+#   navec https://github.com/natasha/navec
+#   yargy https://github.com/natasha/yargy )
+#
+# Glavred — НЕ ставится pip'ом здесь; опциональный sanity-only API:
+#   https://github.com/shvetsgroup/glvrd-http-api
+#   https://glvrd.ru/
+# Полный список ссылок: docs/DEPENDENCIES.md
 
 natasha>=1.6.0
 
 # Optional (YouTube human-speech ingest):
-# yt-dlp
+# yt-dlp  → https://github.com/yt-dlp/yt-dlp

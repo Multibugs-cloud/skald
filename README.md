@@ -56,6 +56,7 @@ python3 scripts/render_editorial_rules.py \
 | [docs/INTEGRATION.md](docs/INTEGRATION.md) | встройка в Excalibur / хост-OE |
 | [docs/ADAPTERS.md](docs/ADAPTERS.md) | INLINE, CORPUS, trigger A3 |
 | [docs/CONFIG.md](docs/CONFIG.md) | env, пороги, Natasha, Главред |
+| [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) | **ссылки на оригиналы НН / Главред API / yt-dlp** |
 | [docs/YOUTUBE-INGEST.md](docs/YOUTUBE-INGEST.md) | забор живой речи с YouTube → gold-set |
 | [docs/ANTI-COLLAPSE.md](docs/ANTI-COLLAPSE.md) | принципы anti-collapse / human-anchor |
 | [editorial-rules/README.md](editorial-rules/README.md) | реестр правил proposed → accepted |
