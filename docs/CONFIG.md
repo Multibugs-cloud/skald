@@ -46,6 +46,8 @@ LLM нужен только для:
 
 Сменить модель у себя: поменяй оба места (agent + cron/prompt хоста), иначе останется старый дефолт.
 
+**По режимам (inline / corpus / rule-merge / article):** см. [MODEL-PREFERENCES.md](MODEL-PREFERENCES.md).
+
 ## Пороги (A3 / датчики)
 
 В `data/skald-state.json`:

@@ -27,7 +27,7 @@ CORE: living criteria · reading_feel · scan · scorecard
 1. CORPUS writes **only** `proposals.json` (`proposed`), never `rules.json`.
 2. Promotion `proposed → accepted` = **operator only**.
 3. INLINE does not rewrite HTML; returns `rewrite_hints` to host Writer.
-4. Cross-model: reading_feel judge ≠ Writer model — default **`claude-opus-4-8-thinking-low`** (pin in agent + Task).
+4. Cross-model: reading_feel judge ≠ Writer model — default **`claude-opus-4-8-thinking-low`** (pin in agent + Task). Per-mode table: `docs/MODEL-PREFERENCES.md`.
 5. No host secrets, shop URLs, or credentials in Skald artifacts.
 
 ## Corpus algorithm (short)
