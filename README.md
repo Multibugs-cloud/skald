@@ -1,5 +1,9 @@
 # Skald
 
+<p align="center">
+  <img src="design/skald-hero-scandinavian.png" alt="Скальд — судья живости текста" width="100%">
+</p>
+
 **Скальд** — agent-agnostic судья живости текста для OE (Excalibur и совместимые пайплайны).
 
 Один мозг, два адаптера:
@@ -21,8 +25,6 @@ INLINE → typical-errors-log
 
 > Не самообучающийся писатель. Банит свои штампы, сверяет с человеческим якорем.  
 > Подробно: [docs/ANTI-COLLAPSE.md](docs/ANTI-COLLAPSE.md).
-
-![Скальд — герой](design/skald-hero-scandinavian.png)
 
 Краткий one-pager: [design/skald-presentation.html](design/skald-presentation.html).
 
