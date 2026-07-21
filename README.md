@@ -22,6 +22,10 @@ INLINE → typical-errors-log
 > Не самообучающийся писатель. Банит свои штампы, сверяет с человеческим якорем.  
 > Подробно: [docs/ANTI-COLLAPSE.md](docs/ANTI-COLLAPSE.md).
 
+![Скальд — герой](design/skald-hero-scandinavian.png)
+
+Краткий one-pager: [design/skald-presentation.html](design/skald-presentation.html).
+
 ## Для кого
 
 - Хост-OE на базе **Excalibur** (в т.ч. пайплайн Хорошева)
@@ -76,6 +80,7 @@ editorial-rules/   пример rules / proposals
 schemas/           JSON Schema
 data/              рабочие пути по умолчанию (пусто в git)
 examples/          образец article.html
+design/            hero + presentation HTML
 docs/              интеграция и принципы
 .cursor/           agent + skill
 ```

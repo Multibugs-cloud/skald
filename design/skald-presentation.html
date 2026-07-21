@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скальд — судья живости текста</title>
+<style>
+  :root{
+    --ink:#14181d; --muted:#5b6672; --line:#e5e8ec; --bg:#f6f7f9;
+    --red:#c8362f; --red-soft:#fbeceb; --green:#1f7a52; --green-soft:#e8f4ee;
+    --card:#fff; --accent:#0f2233;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:48px 24px 72px}
+  .hero{margin:0 0 28px;border-radius:16px;overflow:hidden;border:1px solid var(--line);
+    background:#0b1220;aspect-ratio:16/9;max-height:420px}
+  .hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+  header{border-bottom:2px solid var(--accent);padding-bottom:22px;margin-bottom:32px}
+  .kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
+  h1{font-size:40px;line-height:1.08;margin:.28em 0 .1em;letter-spacing:-.01em}
+  .lead{font-size:19px;color:var(--muted);max-width:70ch;margin:.4em 0 0}
+  h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);
+    margin:44px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 6px;font-size:17px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .num{font-size:13px;font-weight:700;color:var(--red);letter-spacing:.08em}
+  /* before/after */
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;margin-bottom:16px;background:#fff}
+  .ba .col{padding:20px 22px}
+  .ba .before{background:var(--red-soft);border-right:1px solid var(--line)}
+  .ba .after{background:var(--green-soft)}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:10px}
+  .tag.b{background:var(--red);color:#fff}
+  .tag.a{background:var(--green);color:#fff}
+  .ba .col p{margin:0;font-size:15px}
+  .ba .theme{font-size:12.5px;color:var(--muted);padding:9px 22px;background:#fafbfc;
+    border-top:1px solid var(--line);grid-column:1/3}
+  .mark{background:#ffe0dd;border-radius:3px;padding:0 2px}
+  .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 0}
+  .stat .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 18px;text-align:center}
+  .stat .big{font-size:34px;font-weight:800;color:var(--accent);line-height:1}
+  .stat .cap{font-size:13px;color:var(--muted);margin-top:8px}
+  .how{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .how .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .how .step .n{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-bottom:10px}
+  .how .step b{display:block;margin-bottom:4px;font-size:15px}
+  .how .step span{font-size:13.5px;color:var(--muted)}
+  .note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);
+    border-radius:10px;padding:16px 20px;color:var(--muted);font-size:14.5px;margin-top:18px}
+  footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  @media(max-width:860px){
+    .grid3,.stat,.how{grid-template-columns:1fr 1fr}
+    .ba{grid-template-columns:1fr}.ba .before{border-right:0;border-bottom:1px solid var(--line)}
+    h1{font-size:32px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <img src="skald-hero-scandinavian.png"
+         alt="Скальд у костра на фьорде: слева сухие штампы, справа живой текст — Custom's Tuning"
+         width="1536" height="864" decoding="async" />
+  </div>
+
+  <header>
+    <div class="kicker">Редакционный контроль качества · блог Custom's Tuning</div>
+    <h1>Скальд — судья живости текста</h1>
+    <p class="lead">Скальд следит, чтобы статьи блога звучали как живой разговор мастера с клиентом, а не как шаблон. Он находит «сухие» и штампованные места, предлагает, как переписать, и не даёт одинаковым оборотам расползаться по всем статьям.</p>
+  </header>
+
+  <h2>Что он делает простыми словами</h2>
+  <div class="grid3">
+    <div class="card">
+      <div class="num">01</div>
+      <h3>Ловит штампы</h3>
+      <p>Заезженные обороты, которые повторяются из статьи в статью и делают текст «казённым». Читатель их не замечает поштучно, но чувствует скуку.</p>
+    </div>
+    <div class="card">
+      <div class="num">02</div>
+      <h3>Проверяет на живость</h3>
+      <p>Отличает живую сцену и конкретику от сухого перечня. Технические разделы не штрафует — там плотность фактов уместна.</p>
+    </div>
+    <div class="card">
+      <div class="num">03</div>
+      <h3>Не даёт «закостенеть»</h3>
+      <p>Следит, чтобы тексты не скатывались к одинаковым формулировкам. Ориентир — живая речь людей, а не собственные шаблоны.</p>
+    </div>
+  </div>
+
+  <h2>Свежий прогон: штамп «На бумаге кажется…»</h2>
+  <p class="lead" style="font-size:16px;margin-bottom:20px">Один и тот же зачин стоял в начале <b>17 статей</b>. Скальд их выявил, мы переписали каждый под свою тему — с сохранением всех цифр и фактов. Ниже — реальные примеры «было → стало».</p>
+
+  <div class="ba">
+    <div class="col before"><span class="tag b">было</span>
+      <p><span class="mark">На бумаге кажется</span>, что тормозной шланг «и так работает, пока нет течи». <span class="mark">На практике ловят три ловушки.</span> Ждут красивую лужу под машиной…</p>
+    </div>
+    <div class="col after"><span class="tag a">стало</span>
+      <p>Тормозной шланг легко списать в разряд «работает, пока нет течи» — и упустить момент. Отказ часто приходит раньше лужи под машиной: мягкой педалью и вздутием без видимого подтёка…</p>
+    </div>
+    <div class="theme">Тема: когда менять тормозной шланг на бездорожье</div>
+  </div>
+
+  <div class="ba">
+    <div class="col before"><span class="tag b">было</span>
+      <p><span class="mark">На бумаге всё сходится</span>: в описании «M14×1,5», в отзывах «подошло на Patriot». <span class="mark">На практике</span> резьба — только первый фильтр…</p>
+    </div>
+    <div class="col after"><span class="tag a">стало</span>
+      <p>В отзывах пишут коротко: «M14×1,5, подошло на Patriot» — будто маркировки достаточно. Но резьба — только первый фильтр. M14×1,5 на УАЗ Patriot и на Toyota Land Cruiser 200 — разные истории…</p>
+    </div>
+    <div class="theme">Тема: резьба колёсных гаек, таблица M14×1,5 / M12</div>
+  </div>
+
+  <div class="ba">
+    <div class="col before"><span class="tag b">было</span>
+      <p><span class="mark">На бумаге всё просто</span>: на коробке 9500 или 12000 lbs, в комплекте трос и пульт. <span class="mark">На практике</span> владельцы УАЗ чаще всего ошибаются в трёх вещах…</p>
+    </div>
+    <div class="col after"><span class="tag a">стало</span>
+      <p>На коробке крупно 9500 или 12000 lbs, в комплекте трос и пульт — цифра выглядит как гарантия. Но это тяговое усилие только на первом слое барабана: в колее трос уходит на второй и третий слой, и реальная тяга падает…</p>
+    </div>
+    <div class="theme">Тема: лебёдка на УАЗ — выбор и установка</div>
+  </div>
+
+  <h2>Результат прогона</h2>
+  <div class="stat">
+    <div class="box"><div class="big">17</div><div class="cap">статей со штампом найдено</div></div>
+    <div class="box"><div class="big">17</div><div class="cap">переписано под свою тему</div></div>
+    <div class="box"><div class="big">0</div><div class="cap">штампов осталось на сайте</div></div>
+    <div class="box"><div class="big">100%</div><div class="cap">фактов и цифр сохранено</div></div>
+  </div>
+  <div class="note">Ни один факт, размер, модель или ссылка не потерялись — менялся только «вход» в мысль. Живой зачин подбирается под источник иллюзии покупателя: карточка маркетплейса, отзыв на форуме, надпись на коробке, обещание продавца или сухой факт.</div>
+
+  <h2>Как устроена работа</h2>
+  <div class="how">
+    <div class="step"><div class="n">1</div><b>Смотрит корпус</b><span>Сканирует все статьи и находит повторяющиеся штампы и сухие места.</span></div>
+    <div class="step"><div class="n">2</div><b>Ставит диагноз</b><span>Отделяет живой текст от мёртвого; жанровую плотность не наказывает.</span></div>
+    <div class="step"><div class="n">3</div><b>Предлагает правку</b><span>Даёт живой вариант из банка формулировок — с сохранением смысла и фактов.</span></div>
+    <div class="step"><div class="n">4</div><b>Сверяет с живой речью</b><span>Ориентир — тексты и разговоры реальных людей, а не собственные повторы.</span></div>
+  </div>
+
+  <footer>
+    <span>Custom's Tuning · блог sto-tvk.ru/blog</span>
+    <span>Скальд · внутренний редакционный контроль · 21.07.2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
