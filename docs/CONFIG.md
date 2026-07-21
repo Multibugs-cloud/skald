@@ -27,6 +27,25 @@ pip install yt-dlp                # только для skald_yt_ingest.py
 
 Имена с префиксом `EXCALIBUR_` совместимы с экосистемой Excalibur; хост может маппить свои.
 
+## Model (LLM для CORPUS / reading_feel)
+
+Машинный слой (`skald_inline.py`, `skald_corpus_scan.py`, aggregate, trigger) — **без LLM**.
+
+LLM нужен только для:
+
+- `reading_feel` (судья живости)
+- CORPUS: ANOM → текст proposals / handoff
+
+| Где задать | Рекомендация |
+|------------|--------------|
+| `.cursor/agents/skald.md` → `model:` | **`claude-opus-4-6`** (дефолт репо) |
+| Вызов `Task(skald, model: …)` | тот же slug; перекрывает frontmatter |
+| Хост Writer | **другая** модель (`inherit` / sonnet / …) — cross-model |
+
+Приоритет: **параметр Task > frontmatter агента > inherit от Director**.
+
+Сменить модель у себя: поменяй оба места (agent + cron/prompt хоста), иначе останется старый дефолт.
+
 ## Пороги (A3 / датчики)
 
 В `data/skald-state.json`:

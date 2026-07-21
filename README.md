@@ -72,7 +72,8 @@ python3 scripts/render_editorial_rules.py \
 - Agent: [`.cursor/agents/skald.md`](.cursor/agents/skald.md)
 - Skill: [`.cursor/skills/skald/SKILL.md`](.cursor/skills/skald/SKILL.md)
 
-Вызов: `Task(skald)` с `mode: inline|corpus`.
+Вызов: `Task(skald, model: claude-opus-4-6)` с `mode: inline|corpus`.  
+Модель CORPUS/reading_feel: **`claude-opus-4-6`** (см. [docs/CONFIG.md](docs/CONFIG.md) § Model) — должна отличаться от Writer.
 
 ## Структура
 

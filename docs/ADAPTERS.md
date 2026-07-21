@@ -26,10 +26,17 @@ python3 scripts/skald_inline.py --article-html examples/articles/sample.html \
 
 1. `skald_corpus_scan.py` — штампы / клише по HTML  
 2. `skald_corpus_aggregate.py` — error_type в ≥3 статьях → ANOM  
-3. LLM `reading_feel` (иная модель, чем Writer)  
+3. LLM `reading_feel` (**иная** модель, чем Writer; дефолт репо: `claude-opus-4-6`, см. [CONFIG.md](CONFIG.md))  
 4. запись в `proposals.json` (`status: proposed`)  
 5. dry-run на эталонах (хост: voice/humanize — опционально)  
 6. `--record-corpus` обновляет порог A3  
+
+Вызов в Cursor:
+
+```text
+Task(skald, model: claude-opus-4-6)
+mode: corpus
+```
 
 **Запрет:** CORPUS не пишет в `rules.json`.
 

@@ -1,8 +1,16 @@
+---
+name: skald
+description: "Skald — living-prose judge + ban-factory. Modes: inline | corpus. Task."
+model: claude-opus-4-6
+readonly: false
+background: false
+---
+
 # Skald — Cursor agent (Excalibur-compatible)
 
-**Language:** Russian · **Call:** `Task(skald)`  
+**Language:** Russian · **Call:** `Task(skald, model: claude-opus-4-6)`  
 **Modes:** `inline` | `corpus` | `rule-merge` | `article`  
-**Contract docs:** `docs/INTEGRATION.md`, `docs/ADAPTERS.md`, `docs/ANTI-COLLAPSE.md`
+**Contract docs:** `docs/INTEGRATION.md`, `docs/ADAPTERS.md`, `docs/ANTI-COLLAPSE.md`, `docs/CONFIG.md` (§ Model)
 
 ## Role
 
@@ -19,21 +27,21 @@ CORE: living criteria · reading_feel · scan · scorecard
 1. CORPUS writes **only** `proposals.json` (`proposed`), never `rules.json`.
 2. Promotion `proposed → accepted` = **operator only**.
 3. INLINE does not rewrite HTML; returns `rewrite_hints` to host Writer.
-4. Cross-model: reading_feel judge ≠ Writer model when possible.
+4. Cross-model: reading_feel judge ≠ Writer model — default **`claude-opus-4-6`** (pin in agent + Task).
 5. No host secrets, shop URLs, or credentials in Skald artifacts.
 
 ## Corpus algorithm (short)
 
-1. `skald_corpus_scan.py` + `skald_corpus_aggregate.py`
-2. reading_feel (LLM)
+1. `skald_corpus_scan.py` + `skald_corpus_aggregate.py`  ← no LLM
+2. reading_feel (LLM = agent model)
 3. ANOM → proposals
 4. dry-run on etalons (host tools optional)
 5. `skald_trigger_gate.py --record-corpus`
 
 ## Inline algorithm (short)
 
-1. `skald_inline.py --article-dir …`
-2. optional LLM reading_feel over scaffold
+1. `skald_inline.py --article-dir …`  ← no LLM
+2. optional LLM reading_feel over scaffold (same agent model if Task)
 3. always append typical-errors log when flags present
 
 Handoff marker: `=== SKALD ===`

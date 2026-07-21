@@ -5,8 +5,8 @@ description: "Skald — judge of living prose; INLINE gate + CORPUS proposals fo
 
 # Skald (Excalibur-compatible)
 
-**Agent:** `.cursor/agents/skald.md`  
-**Docs:** `docs/INTEGRATION.md`, `docs/ADAPTERS.md`, `docs/YOUTUBE-INGEST.md`, `docs/ANTI-COLLAPSE.md`
+**Agent:** `.cursor/agents/skald.md` (`model: claude-opus-4-6`)  
+**Docs:** `docs/INTEGRATION.md`, `docs/ADAPTERS.md`, `docs/CONFIG.md` (§ Model), `docs/YOUTUBE-INGEST.md`, `docs/ANTI-COLLAPSE.md`
 
 ## When to call
 
@@ -15,6 +15,11 @@ description: "Skald — judge of living prose; INLINE gate + CORPUS proposals fo
 | After Writer in host OE | `inline` |
 | Soft hop after publish (A3 trigger) | `corpus` |
 | Operator asks to merge duplicate bans | `rule-merge` |
+
+## Model
+
+CORPUS / optional LLM `reading_feel`: **`claude-opus-4-6`** (cross-model ≠ host Writer).  
+Override: `Task(skald, model: <slug>)`. Machine scripts have no LLM.
 
 ## Commands
 
