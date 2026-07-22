@@ -1,0 +1,55 @@
+{
+  "_schema_note": "Copy to skald.config.json (gitignored) and fill. No host brand URLs.",
+  "oe_source": "your-oe-id",
+  "adapters": {
+    "inline": true,
+    "corpus": true
+  },
+  "paths": {
+    "rules": "editorial-rules/rules.json",
+    "proposals": "editorial-rules/proposals.json",
+    "articles_dir": "data/articles",
+    "human_gold_dir": "data/human-gold",
+    "yt_ingest_dir": "data/yt-ingest",
+    "typical_errors_log": "data/typical-errors-log.md",
+    "anomaly_queue": "data/anomaly-queue.md",
+    "skald_state": "data/skald-state.json",
+    "metrics_dir": "data/metrics",
+    "customer_voice": "data/customer-voice.md"
+  },
+  "thresholds": {
+    "min_articles_corpus": 7,
+    "min_days_corpus": 7,
+    "verbless_p75": 0.3,
+    "long_ratio_p90": 0.135,
+    "listish_p90": 15.4,
+    "scope_mode": "heuristic"
+  },
+  "models": {
+    "writer": "REPLACE_WITH_WRITER_MODEL_SLUG",
+    "judge_reading_feel": "claude-opus-4-8-thinking-low",
+    "cross_model_required": true
+  },
+  "optional_stacks": {
+    "natasha": false,
+    "natasha_install": "pip install -r requirements-natasha.txt",
+    "natasha_url": "https://github.com/natasha/natasha",
+    "glavred": false,
+    "glavred_role": "sanity-only",
+    "glavred_url": "https://github.com/shvetsgroup/glvrd-http-api",
+    "yt_dlp": false,
+    "yt_dlp_install": "pip install -r requirements-ytdlp.txt",
+    "yt_dlp_url": "https://github.com/yt-dlp/yt-dlp"
+  },
+  "env": {
+    "SKALD_INLINE_DISABLE": "EXCALIBUR_SKALD_INLINE=0",
+    "SKALD_CORPUS_DISABLE": "EXCALIBUR_SKALD_CORPUS=0",
+    "SKALD_ALLOW_GIT": "EXCALIBUR_SKALD_ALLOW_GIT=yes"
+  },
+  "operator_gate": {
+    "promote_proposed_to_accepted": "manual_only",
+    "auto_merge_rules": false
+  },
+  "channels": ["blog"],
+  "scopes": ["writer"]
+}

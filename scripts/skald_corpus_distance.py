@@ -11,7 +11,7 @@ LOCAL DEV ONLY. Реализует принцип 4.1/6 (docs/SKALD-ANTI-COLLAPS
   правила автоматически НЕ пишет (решает оператор/судья).
 
 Метрика: Jensen-Shannon divergence по униграммам контентных токенов (0 = идентичны, 1 = чужие).
-Человеческий референс = human-gold/ + customer-voice + partner-video-transcripts/*.json (full_text).
+Человеческий референс = data/human-gold/ + data/customer-voice.md (+ опц. data/transcripts/*.json full_text).
 
 Usage:
   python3 scripts/skald_corpus_distance.py

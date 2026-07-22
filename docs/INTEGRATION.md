@@ -1,6 +1,8 @@
-# Встройка Skald в Excalibur (хост-OE)
+# Встройка Skald в хост-OE (Excalibur-compatible)
 
 Skald **не** заменяет Writer / Voice / Publish. Это судья живости + фабрика запретов.
+
+**Сначала настрой:** [START-PROMPT.md](START-PROMPT.md) · заглушки `skald.config.example.json` / `.env.example`.
 
 ## Минимальный контракт хоста
 
@@ -12,9 +14,10 @@ Skald **не** заменяет Writer / Voice / Publish. Это судья жи
 
 Хост **обязан**:
 
-1. Держать свой `rules.json` (или скопировать `rules.example.json` и править).
+1. Держать свой `rules.json` (скопировать `editorial-rules/rules.example.json` и править).
 2. Промоутить `proposed → accepted` **только руками** (operator-gate).
-3. Не коммитить секреты сайта в форк Skald.
+3. Не коммитить секреты и URL бренда в форк Skald.
+4. Natasha **опциональна** — см. [DEPENDENCIES.md](DEPENDENCIES.md).
 
 ## INLINE в пайплайне статьи
 

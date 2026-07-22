@@ -147,9 +147,9 @@ INLINE (свежая статья) → typical-errors-log
 
 ### 4.5 Замороженный gold-set (калибровка судьи)
 
-Малый набор **человеческих** эталонов живого текста мастерской (аналог 1–5% анкера R-Few).
+Малый набор **человеческих** эталонов живого текста (аналог 1–5% анкера R-Few).
 Периодически прогоняем судью по нему: дрейфует ли `reading_feel` к само-предпочтению.
-Путь: `memory/research/style-corpora/human-gold/` (создать).
+Путь в пакете: `data/human-gold/` (рабочий) · формат-sample: `examples/human-gold/`.
 
 ---
 
@@ -158,14 +158,14 @@ INLINE (свежая статья) → typical-errors-log
 | Фаза | Задача | Принцип | Статус | Гейт |
 |------|--------|---------|--------|------|
 | **R0** | Зафиксировать принципы (этот doc + контракт §11) | все | 🟢 сделано | — |
-| **R1** | `human-gold/` — gold-set человеческих эталонов + README | 4.5, 6 | 🟢 сделано (10 карточек) | оператор пополняет |
+| **R1** | `human-gold/` — gold-set + README + public format samples | 4.5, 6 | 🟢 формат в `examples/human-gold/` · хост наполняет сам | ≥10 human cards on host |
 | **R2** | Cross-model judge: `reading_feel` иной моделью, чем Writer | 3 (факт C) | 🟢 сделано | `scripts/skald_reading_feel.py` (H3 guard + якоря + sealed) |
 | **R3** | Diversity-alarm: `scripts/skald_diversity.py` (новизна словаря + перест. базлайн, лиды, схожесть) | 5 (факт A) | 🟢 сделано | `diversity-report.json` (первый прогон: `diverse_ok`) |
 | **R1-tool** | `scripts/skald_yt_ingest.py` — забор YouTube (речь+комменты) для gold-set/customer-voice | 4.1, 4.5 | 🟢 сделано | оператор курирует карточки |
 | **R4** | Активировать живую речь (транскрипты/отзывы → voice/fact bank) | 4.1 | 🟡 §6 v3 план · YT-инструмент готов | ручной сбор |
 | **R5** | Anti-perplexity guard в scorecard: низкий drain ≠ плюс | 4 | 🟢 сделано | scorecard.schema `anti_perplexity` (required, const-attestation) |
 | **R6** | Corpus distance к человеческим корпусам как **позитивный** ориентир разнообразия | 4.1, 6 | 🟢 сделано | `scripts/skald_corpus_distance.py` (JS-дивергенция, ранг статей, не KPI) |
-| **R7** | Публичный репозиторий Скальда: doc + пример rules.json + принципы | все | ❌ | после ОК |
+| **R7** | Публичный репозиторий Скальда: doc + example rules + START-PROMPT + stubs | все | 🟢 пакет готов · visibility = решение оператора | |
 
 **Порядок исполнения (предложение):** R1 → R2 → R3 → далее по решению оператора.
 R1 — фундамент (без gold-set нельзя ни cross-model калибровать, ни anti-perplexity проверять).
@@ -176,9 +176,9 @@ R1 — фундамент (без gold-set нельзя ни cross-model кал�
 
 ### 6.1 Данные и якоря (принципы 1, 2, 6)
 
-- [ ] `memory/research/style-corpora/human-gold/` создан, есть README с политикой
-- [ ] В gold-set ≥10 **человеческих** (не LLM) фрагментов живого текста мастерской
-- [ ] Источники gold-set помечены (отзыв / форум / транскрипт / ручная правка мастера)
+- [ ] `data/human-gold/` у хоста создан; формат — `examples/human-gold/README.md`
+- [ ] В gold-set ≥10 **человеческих** (не LLM) фрагментов
+- [ ] Источники gold-set помечены (отзыв / форум / транскрипт / ручная правка)
 - [ ] Живая речь клиентов заведена хотя бы точечно (5+ реальных вопросов/формулировок)
 - [ ] Реестр правил `rules.json` не содержит **позитивных** правил, выведенных из LLM-статей
 - [ ] Все `accepted`-правила имеют `added_by` + `evidence` (провенанс)
@@ -228,7 +228,7 @@ R1 — фундамент (без gold-set нельзя ни cross-model кал�
 | `min_articles` (порог ANOM) | `3` | `skald_corpus_aggregate.py` | 1 |
 | judge_model ≠ writer_model | обязательно | dev-раннер reading_feel | 3 |
 | `judge_sees_machine_score_first` | `false` | протокол reading_feel | 3, 4 |
-| gold_set_path | `style-corpora/human-gold/` | R1 | 4.5, 6 |
+| gold_set_path | `data/human-gold/` | R1 | 4.5, 6 |
 | diversity_alarm_drop | напр. −15% TTR к базлайну | `skald_diversity.py` | 5 |
 | glvrd_role | `sanity-only` (не KPI) | §3b контракта | 4 |
 | positive_rules_from_own_corpus | `forbidden` | review-правило | 1 |

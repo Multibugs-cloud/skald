@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Skald corpus scan — editorial stamp / methodology hits across articles (host OE).
 
-Dry-run miner for excalibur-blog-skald. Does NOT rewrite HTML or apply rules.
+Dry-run miner. Does NOT rewrite HTML or apply rules.
 
 Usage:
   python3 scripts/skald_corpus_scan.py --dry-run
   python3 scripts/skald_corpus_scan.py --dry-run -o data/metrics/latest-scan.json
-  python3 scripts/skald_corpus_scan.py --dry-run --min-articles 3 --exports-root content/posts
+  python3 scripts/skald_corpus_scan.py --dry-run --min-articles 3 --articles-dir data/articles
 """
 
 from __future__ import annotations
@@ -41,8 +41,7 @@ SCAN_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
     (
         "HYBRID_STAMP_NEAR",
         re.compile(
-            r"(?:подробное|полное|экспертное)\s+руководство\s+от\s+эксперт|"
-            r"руководство\s+от\s+экспертов\s+custom",
+            r"(?:подробное|полное|экспертное)\s+руководство\s+от\s+эксперт",
             re.I,
         ),
         "corpus",
@@ -83,7 +82,7 @@ SCAN_PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 WE_RE = re.compile(r"\bмы\b", re.I)
-WORKSHOP_RE = re.compile(r"мастерск\w*|custom'?s?\s+tuning", re.I)
+WORKSHOP_RE = re.compile(r"мастерск\w*|наш\s+(?:цех|сервис|салон)\b", re.I)
 LISTISH_RE = re.compile(r"<(?:ul|ol|li)\b", re.I)
 
 

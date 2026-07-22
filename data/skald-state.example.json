@@ -5,7 +5,6 @@
   "articles_at_last_corpus": 0,
   "last_run": null,
   "status": "ready",
-  "production_oe": true,
   "adapters": ["corpus", "inline"],
-  "note": "Copy to data/skald-state.json. Host OE updates via skald_trigger_gate.py --record-corpus."
+  "note": "Copy to data/skald-state.json. Host updates via: python3 scripts/skald_trigger_gate.py --record-corpus"
 }

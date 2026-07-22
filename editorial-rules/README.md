@@ -2,11 +2,12 @@
 
 | File | Status | Who writes | Who reads |
 |------|--------|------------|-----------|
-| `rules.json` | `accepted` | operator (promotion) | OE Writer + Skald INLINE |
-| `proposals.json` | `proposed` | Skald CORPUS | operator review |
-| `../schemas/editorial-rule.schema.json` | schema | — | validator |
+| `rules.example.json` | template → copy to `rules.json` | maintainers | host onboarding |
+| `proposals.example.json` | template staging (LS-01) | maintainers | operator review demo |
+| `rules.json` | `accepted` (local, gitignored) | operator | OE Writer + Skald INLINE |
+| `proposals.json` | `proposed` (local, gitignored) | Skald CORPUS | operator review |
 
-Copy `*.example.json` → `rules.json` / `proposals.json` in the host OE (or keep paths via CLI).
+Canonical copies also under `shared/editorial-rules/*.example.json`.
 
 ## Flow
 
@@ -18,10 +19,14 @@ CORPUS → proposals.json (proposed)
 OE Writer / INLINE ← only accepted
 ```
 
+Onboarding: [docs/START-PROMPT.md](../docs/START-PROMPT.md).
+
 ## Render
 
 ```bash
-python3 scripts/render_editorial_rules.py --scope writer --channel blog
+python3 scripts/render_editorial_rules.py \
+  --rules editorial-rules/rules.example.json \
+  --scope writer --channel blog
 ```
 
 Reads **only** `accepted`.

@@ -1,32 +1,39 @@
 # Внешние зависимости — оригинальные репозитории
 
-Чтобы не искать при встройке в Excalibur / хост-OE. Skald **не вендорит** эти проекты — ставятся через pip / вызываются опционально.
+Skald **не вендорит** эти проекты. Ставятся опционально через отдельные requirements-файлы.
 
-## Natasha (НН) — обязательна для живостного датчика
+| Файл | Что ставит |
+|------|------------|
+| `requirements.txt` | пусто (ядро = stdlib) |
+| `requirements-natasha.txt` | Natasha / НН |
+| `requirements-ytdlp.txt` | yt-dlp |
 
-Мета-пакет `natasha` тянет стек сам; ниже — канонические репо на случай отладки/пиннинга.
+Полный опрос настроек: [START-PROMPT.md](START-PROMPT.md).
+
+## Natasha (НН) — **опционально**
+
+Нужна только для живостного датчика `verbless_prose` (morph/syntax).  
+Без НН: INLINE/CORPUS **работают** (regex-штампы, listish, long sentence); датчик verbless пропускается.
 
 | Компонент | Роль в Skald | Оригинал |
 |-----------|--------------|----------|
-| **natasha** | morph/syntax wrapper, `verbless_prose` | https://github.com/natasha/natasha |
+| **natasha** | morph/syntax wrapper | https://github.com/natasha/natasha |
 | **razdel** | сегментация предложений | https://github.com/natasha/razdel |
 | **slovnet** | morph + syntax модели | https://github.com/natasha/slovnet |
 | **navec** | embeddings для Slovnet | https://github.com/natasha/navec |
 | **yargy** | правила (тянется с natasha) | https://github.com/natasha/yargy |
 | обзор стека | статья | https://habr.com/ru/articles/516098/ |
 
-Установка (как в Cloud OE):
-
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-natasha.txt
 # эквивалент: pip install "natasha>=1.6.0"
 ```
 
-Без НН: INLINE/CORPUS regex-штампы работают; датчик `verbless_prose` пропускается.
+Первый запуск может скачать модели Navec/Slovnet (нужен сеть).
 
 ## Главред (Glvrd) — опционально, sanity-only
 
-**Не KPI и не блокер.** Высокий балл Главреда ≠ «живо» (см. [ANTI-COLLAPSE.md](ANTI-COLLAPSE.md) принцип Anti-perplexity).
+**Не KPI и не блокер.** Высокий балл Главреда ≠ «живо» (см. [ANTI-COLLAPSE.md](ANTI-COLLAPSE.md)).
 
 | Что | Ссылка |
 |-----|--------|
@@ -34,14 +41,16 @@ pip install -r requirements.txt
 | HTTP API (open source proxy/client) | https://github.com/shvetsgroup/glvrd-http-api |
 | Инфостиль (контекст) | https://pishisokrashai.ru/ |
 
-Если хост подключает клиент к `api.glvrd.ru` / своему proxy — только как дополнительный сенсор в CORPUS/sensors, не как цель оптимизации.
+В pip Skald **не** ставится. Хост подключает клиент сам, если нужно.
 
-## Прочее (тоже по ссылке)
+## yt-dlp — опционально (YouTube → кандидаты gold)
 
 | Инструмент | Зачем | Оригинал |
 |------------|-------|----------|
-| **yt-dlp** | `skald_yt_ingest.py` — субтитры + комменты | https://github.com/yt-dlp/yt-dlp |
+| **yt-dlp** | `skald_yt_ingest.py` | https://github.com/yt-dlp/yt-dlp |
 
 ```bash
-pip install yt-dlp
+pip install -r requirements-ytdlp.txt
 ```
+
+Скрипт **не** пишет карточки в `human-gold/` сам — только сырьё + `_candidates.md`.

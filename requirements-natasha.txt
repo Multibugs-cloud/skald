@@ -1,0 +1,13 @@
+# Optional — Natasha stack for living-prose morph/syntax sensor (verbless_prose).
+# Meta-package pulls razdel / slovnet / navec / yargy.
+#
+# Originals (do not vendor):
+#   https://github.com/natasha/natasha
+#   https://github.com/natasha/razdel
+#   https://github.com/natasha/slovnet
+#   https://github.com/natasha/navec
+#   https://github.com/natasha/yargy
+# Overview: https://habr.com/ru/articles/516098/
+# Full table: docs/DEPENDENCIES.md
+
+natasha>=1.6.0

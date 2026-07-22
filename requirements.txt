@@ -1,17 +1,16 @@
-# Dependencies for Skald (Cloud OE + local)
+# Skald — core (stdlib scripts). No hard pip deps.
 #
-# Natasha stack (оригинал: https://github.com/natasha/natasha
-#   razdel https://github.com/natasha/razdel
-#   slovnet https://github.com/natasha/slovnet
-#   navec https://github.com/natasha/navec
-#   yargy https://github.com/natasha/yargy )
+# Optional stacks (install separately):
+#   Natasha (НН) — verbless_prose morph/syntax sensor
+#     pip install -r requirements-natasha.txt
+#     originals: docs/DEPENDENCIES.md  →  https://github.com/natasha/natasha
+#   yt-dlp — YouTube human-speech ingest
+#     pip install -r requirements-ytdlp.txt
+#     original: https://github.com/yt-dlp/yt-dlp
+#   Glavred — NOT installed via pip here (sanity-only HTTP API)
+#     https://github.com/shvetsgroup/glvrd-http-api · https://glvrd.ru/
 #
-# Glavred — НЕ ставится pip'ом здесь; опциональный sanity-only API:
-#   https://github.com/shvetsgroup/glvrd-http-api
-#   https://glvrd.ru/
-# Полный список ссылок: docs/DEPENDENCIES.md
+# Without Natasha: INLINE/CORPUS regex stamps still work;
+# verbless_prose sensor is skipped gracefully.
 
-natasha>=1.6.0
-
-# Optional (YouTube human-speech ingest):
-# yt-dlp  → https://github.com/yt-dlp/yt-dlp
+# (intentionally empty — core is stdlib)

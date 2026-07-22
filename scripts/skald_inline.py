@@ -46,14 +46,12 @@ LISTISH_RE = re.compile(r"<(?:ul|ol|li)\b", re.I)
 ERROR_PATTERNS: dict[str, list[re.Pattern[str]]] = {
     "stamp": [
         re.compile(r"(?:расширенное|подробное|полное|экспертное)\s+руководство\s+от\s+эксперт", re.I),
-        re.compile(r"руководство\s+от\s+экспертов\s+custom", re.I),
         re.compile(r"на\s+бумаге\s+(?:кажется|всё|все)\b", re.I),
         re.compile(r"на\s+практике\s+ловят\s+три\s+ловушки", re.I),
     ],
-    # HS-01 (accepted 2026-07-20): гибрид-штамп «(…) руководство от экспертов Workshop»
+    # HS-01: hybrid stamp «(…) руководство от экспертов …»
     "hybrid_stamp": [
         re.compile(r"(?:расширенное|подробное|полное|экспертное)\s+руководство\s+от\s+эксперт", re.I),
-        re.compile(r"руководство\s+от\s+экспертов\s+custom", re.I),
     ],
     "weak_pred": [
         re.compile(r"\bявляется\s+(?:решением|одним|важн)", re.I),
@@ -267,7 +265,7 @@ def reading_feel_scaffold(flags: list[dict], signals: dict[str, Any],
         "status": "pending_llm",
         "protocol": "skald reading_feel v1",
         "instructions_ru": (
-            "Прочитай статью глазами читателя мастерской. Заполни оси ниже 2–4 фразами каждую. "
+            "Прочитай статью глазами читателя. Заполни оси ниже 2–4 фразами каждую. "
             "По каждому флагу реши: это живо (жанр/сцена) или мёртво (штамп/канцелярит). "
             "Затем подтверди verdict или переопредели его (LLM — финальный судья)."
         ),

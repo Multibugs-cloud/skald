@@ -1,0 +1,5 @@
+# Optional — YouTube ingest for human-gold candidates.
+# Original: https://github.com/yt-dlp/yt-dlp
+# Docs: docs/YOUTUBE-INGEST.md
+
+yt-dlp>=2024.1.0

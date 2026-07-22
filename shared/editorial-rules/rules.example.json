@@ -1,8 +1,8 @@
 {
   "_schema": "schemas/editorial-rule.schema.json",
-  "_note": "EXAMPLE accepted rules for a host OE. Copy to rules.json and edit. No site-specific secrets.",
+  "_note": "EXAMPLE accepted rules — anonymized. Same as editorial-rules/rules.example.json. Prefer that path.",
   "version": 1,
-  "updated": "2026-07-21",
+  "updated": "2026-07-22",
   "rules": [
     {
       "id": "G15",
@@ -15,7 +15,7 @@
       "detector": { "error_type": "hybrid_stamp", "gate": "corpus_scan" },
       "evidence": ["example"],
       "added_by": "operator",
-      "since": "2026-07-21",
+      "since": "2026-07-22",
       "version": 1
     },
     {
@@ -29,7 +29,7 @@
       "detector": { "error_type": "stamp", "gate": "voice_gate" },
       "evidence": ["example"],
       "added_by": "operator",
-      "since": "2026-07-21",
+      "since": "2026-07-22",
       "version": 1
     },
     {
@@ -43,7 +43,7 @@
       "detector": { "error_type": "hybrid_stamp", "gate": "corpus_scan" },
       "evidence": ["example"],
       "added_by": "skald",
-      "since": "2026-07-21",
+      "since": "2026-07-22",
       "version": 1
     },
     {
@@ -57,7 +57,7 @@
       "detector": { "error_type": "verbless_prose", "gate": "reading_feel" },
       "evidence": ["example"],
       "added_by": "skald",
-      "since": "2026-07-21",
+      "since": "2026-07-22",
       "version": 1
     },
     {
@@ -71,7 +71,7 @@
       "detector": { "error_type": "long_sentence", "gate": "voice_gate" },
       "evidence": ["example"],
       "added_by": "skald",
-      "since": "2026-07-21",
+      "since": "2026-07-22",
       "version": 1
     }
   ]

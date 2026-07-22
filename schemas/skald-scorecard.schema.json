@@ -14,7 +14,7 @@
       "properties": {
         "felt": {
           "type": "string",
-          "description": "2–4 предложения от лица читателя мастерской"
+          "description": "2–4 предложения от лица читателя"
         },
         "broke_human": {
           "type": "string",

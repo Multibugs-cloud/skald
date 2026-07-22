@@ -28,7 +28,12 @@ CORE: living criteria · reading_feel · scan · scorecard
 2. Promotion `proposed → accepted` = **operator only**.
 3. INLINE does not rewrite HTML; returns `rewrite_hints` to host Writer.
 4. Cross-model: reading_feel judge ≠ Writer model — default **`claude-opus-4-8-thinking-low`** (pin in agent + Task). Per-mode table: `docs/MODEL-PREFERENCES.md`.
-5. No host secrets, shop URLs, or credentials in Skald artifacts.
+5. No host secrets, brand URLs, or credentials in Skald artifacts.
+6. Natasha is **optional** — see `docs/DEPENDENCIES.md` / `requirements-natasha.txt`.
+
+## First-time setup
+
+Follow `docs/START-PROMPT.md` or Cursor `/skald-start`.
 
 ## Corpus algorithm (short)
 

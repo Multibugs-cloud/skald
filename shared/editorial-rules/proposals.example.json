@@ -1,8 +1,8 @@
 {
   "_schema": "schemas/editorial-rule.schema.json",
-  "_note": "STAGING: Skald CORPUS writes status=proposed here. OE does NOT read this. Promote to rules.json only with operator OK.",
+  "_note": "STAGING EXAMPLE — same as editorial-rules/proposals.example.json. LS-01 stays proposed (genre risk).",
   "version": 1,
-  "updated": "2026-07-21",
+  "updated": "2026-07-22",
   "rules": [
     {
       "id": "LS-01",
@@ -13,9 +13,9 @@
       "do": "Lists for enumerations; causal links in prose.",
       "dont": "List density above corpus p90 (~15 list tags / 1000 words).",
       "detector": { "error_type": "listish_overuse", "gate": "reading_feel" },
-      "evidence": ["example"],
+      "evidence": ["example-corpus-p90≈15.4"],
       "added_by": "skald",
-      "since": "2026-07-21",
+      "since": "2026-07-22",
       "version": 1
     }
   ]
