@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skald — модель построения: сравнение</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12161c;
+    --paper: #f3efe6;
+    --paper-2: #ebe4d6;
+    --muted: #5c6570;
+    --line: #d4cdbf;
+    --bad: #9b2c24;
+    --bad-bg: #f3ddd9;
+    --bad-ink: #5c1814;
+    --good: #1a5c45;
+    --good-bg: #d8ebe2;
+    --good-ink: #0f3a2b;
+    --accent: #1a2634;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 50% at 10% -10%, #e8dfc8 0%, transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, #dfe8e3 0%, transparent 50%),
+      var(--paper);
+    color: var(--ink);
+    font-family: Manrope, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .045;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 0;
+  }
+
+  .sheet {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 28px 40px;
+  }
+
+  /* —— header —— */
+  .top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: end;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .kicker {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--bad);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: Spectral, Georgia, serif;
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.02em;
+    max-width: 18ch;
+  }
+
+  .formula {
+    text-align: right;
+    max-width: 320px;
+  }
+
+  .formula .label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .formula p {
+    font-family: Spectral, Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    line-height: 1.35;
+    color: var(--accent);
+  }
+
+  /* —— compare —— */
+  .vs {
+    display: grid;
+    grid-template-columns: 1fr 56px 1fr;
+    gap: 0;
+    margin-bottom: 14px;
+    min-height: 0;
+  }
+
+  .path {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #faf7f0;
+  }
+
+  .path.collapse { border-color: #e0b8b2; }
+  .path.skald { border-color: #a8c9bb; }
+
+  .path-head {
+    padding: 16px 18px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .path.collapse .path-head { background: var(--bad-bg); }
+  .path.skald .path-head { background: var(--good-bg); }
+
+  .path-tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .path.collapse .path-tag { color: var(--bad); }
+  .path.skald .path-tag { color: var(--good); }
+
+  .path-head h2 {
+    font-family: Spectral, Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 4px;
+  }
+
+  .path.collapse .path-head h2 { color: var(--bad-ink); }
+  .path.skald .path-head h2 { color: var(--good-ink); }
+
+  .path-head .sub {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .flow {
+    padding: 16px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .node {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+
+  .node .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .path.collapse .dot { background: var(--bad); }
+  .path.skald .dot { background: var(--good); }
+
+  .node .txt b {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .node .txt span {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .arrow {
+    width: 28px;
+    height: 14px;
+    margin: 2px 0 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--line);
+    font-size: 14px;
+  }
+
+  .path.collapse .arrow { color: #d4a39c; }
+  .path.skald .arrow { color: #8bb5a3; }
+
+  .outcome {
+    margin-top: auto;
+    padding: 12px 18px;
+    border-top: 1px dashed var(--line);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .path.collapse .outcome {
+    background: #faf0ee;
+    color: var(--bad-ink);
+  }
+
+  .path.skald .outcome {
+    background: #eef6f2;
+    color: var(--good-ink);
+  }
+
+  .mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .mid .badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Spectral, Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .mid .hint {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* —— model collapse rationale —— */
+  .why {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .why-main {
+    background: #faf0ee;
+    border: 1px solid #e0b8b2;
+    border-radius: 4px;
+    padding: 16px 18px 14px;
+  }
+
+  .why-main .sec-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--bad);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .why-main h3 {
+    font-family: Spectral, Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--bad-ink);
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .why-main .def {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .mech {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .mech .step {
+    background: rgba(255,255,255,.7);
+    border: 1px solid #e8c9c4;
+    border-radius: 3px;
+    padding: 10px 10px 9px;
+  }
+
+  .mech .step .n {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    color: var(--bad);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .mech .step b {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    line-height: 1.25;
+  }
+
+  .mech .step span {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .why-side {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cite {
+    background: rgba(255,255,255,.55);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 11px 13px;
+    flex: 1;
+  }
+
+  .cite .letter {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--bad);
+    letter-spacing: .1em;
+    margin-bottom: 3px;
+  }
+
+  .cite b {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    line-height: 1.25;
+  }
+
+  .cite span {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  .cite a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    font-size: 11px;
+  }
+
+  .verdict {
+    grid-column: 1 / -1;
+    background: var(--accent);
+    color: #e8e4db;
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .verdict strong {
+    color: #fff;
+    font-weight: 700;
+  }
+
+  /* —— research strip —— */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .fact {
+    background: rgba(255,255,255,.55);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 12px 14px;
+  }
+
+  .fact .letter {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--bad);
+    letter-spacing: .08em;
+    margin-bottom: 4px;
+  }
+
+  .fact b {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 3px;
+    line-height: 1.25;
+  }
+
+  .fact span {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+
+  /* —— principles —— */
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .pr {
+    background: var(--accent);
+    color: #e8e4db;
+    border-radius: 4px;
+    padding: 12px 11px;
+    min-height: 92px;
+  }
+
+  .pr .n {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: .1em;
+    color: #8a9aab;
+    margin-bottom: 6px;
+  }
+
+  .pr b {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 4px;
+    color: #fff;
+  }
+
+  .pr span {
+    font-size: 11px;
+    line-height: 1.3;
+    color: #b8c2cc;
+  }
+
+  /* —— footer —— */
+  .bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .bottom .loop {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11.5px;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+
+  .bottom .src {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .bottom a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  @media (max-width: 900px) {
+    .vs { grid-template-columns: 1fr; gap: 12px; }
+    .mid { flex-direction: row; padding: 4px 0; }
+    .mid .hint { writing-mode: horizontal-tb; transform: none; }
+    .why { grid-template-columns: 1fr; }
+    .mech { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .principles { grid-template-columns: 1fr 1fr 1fr; }
+    .top { grid-template-columns: 1fr; }
+    .formula { text-align: left; max-width: none; }
+  }
+
+  @media print {
+    body { background: #fff; }
+    body::before { display: none; }
+    .sheet { padding: 16px; max-width: none; }
+    .path, .fact, .pr { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <header class="top">
+    <div>
+      <div class="kicker">Anti-collapse · Human-anchor</div>
+      <h1>Две модели построения судьи текста</h1>
+    </div>
+    <div class="formula">
+      <div class="label">Формула Скальда</div>
+      <p>Критерии — от человека.<br>Механизм — модель.</p>
+    </div>
+  </header>
+
+  <section class="vs" aria-label="Сравнение двух путей">
+    <article class="path collapse">
+      <div class="path-head">
+        <div class="path-tag">Путь A · опасно</div>
+        <h2>Самообучающийся писатель</h2>
+        <p class="sub">Модель учится на своих текстах и судит их собой</p>
+      </div>
+      <div class="flow">
+        <div class="node">
+          <div class="dot">1</div>
+          <div class="txt"><b>Пишет статью</b><span>LLM генерирует корпус</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="node">
+          <div class="dot">2</div>
+          <div class="txt"><b>Судит зеркалом</b><span>Та же модель: «знакомо = хорошо»</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="node">
+          <div class="dot">3</div>
+          <div class="txt"><b>Кодифицирует тики</b><span>Свои штампы → «норма стиля»</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="node">
+          <div class="dot">4</div>
+          <div class="txt"><b>Заменяет живое</b><span>Синтетика вытесняет human-якорь</span></div>
+        </div>
+      </div>
+      <div class="outcome">Итог: model collapse — хвосты вымыты, текст серый и гладкий</div>
+    </article>
+
+    <div class="mid" aria-hidden="true">
+      <div class="badge">vs</div>
+      <div class="hint">схема</div>
+    </div>
+
+    <article class="path skald">
+      <div class="path-head">
+        <div class="path-tag">Путь B · Скальд</div>
+        <h2>Человеко-заземлённый судья</h2>
+        <p class="sub">Банит своё, сверяет с человеком, не пишет сам</p>
+      </div>
+      <div class="flow">
+        <div class="node">
+          <div class="dot">1</div>
+          <div class="txt"><b>INLINE gate</b><span>Одна статья → pass / rewrite + hints</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="node">
+          <div class="dot">2</div>
+          <div class="txt"><b>CORPUS → proposals</b><span>Только запреты из ≥3 повторов</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="node">
+          <div class="dot">3</div>
+          <div class="txt"><b>Operator-gate</b><span>Человек принимает правило в rules</span></div>
+        </div>
+        <div class="arrow" aria-hidden="true">↓</div>
+        <div class="node">
+          <div class="dot">4</div>
+          <div class="txt"><b>Human anchor</b><span>Gold-set · живая речь · иная модель-судья</span></div>
+        </div>
+      </div>
+      <div class="outcome">Итог: планка человечности держится; рост — только с притоком живого</div>
+    </article>
+  </section>
+
+  <section class="why" aria-label="Обоснование model collapse">
+    <div class="why-main">
+      <div class="sec-label">Почему это работает так · model collapse</div>
+      <h3>Если ИИ учится на своих выходах — распределение схлопывается</h3>
+      <p class="def">
+        Живой язык — это «длинный хвост»: редкие формулировки, сбои ритма, конкретика цеха.
+        Когда модель дообучается или калибруется на текстах, которые сама же породила,
+        хвост вымывается первым. Остаётся узкий центр — гладкий, узнаваемый, мёртвый штамп.
+        Это не вкус, а статистика рекурсии на синтетике.
+      </p>
+      <div class="mech">
+        <div class="step">
+          <div class="n">шаг 1</div>
+          <b>Синтетика в данных</b>
+          <span>Новые тексты = выходы той же (или родственной) модели</span>
+        </div>
+        <div class="step">
+          <div class="n">шаг 2</div>
+          <b>Вымывание хвостов</b>
+          <span>Редкое и «живое» исчезает раньше среднего и типового</span>
+        </div>
+        <div class="step">
+          <div class="n">шаг 3</div>
+          <b>Закрепление нормы</b>
+          <span>Судья той же модели хвалит знакомое → тики становятся каноном</span>
+        </div>
+      </div>
+    </div>
+    <div class="why-side">
+      <div class="cite">
+        <div class="letter">Nature 2024</div>
+        <b>Shumailov et al. — Model collapse</b>
+        <span>Рекурсивное обучение на своих данных необратимо сужает распределение.
+        <a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener noreferrer">статья</a>
+        · <a href="https://arxiv.org/abs/2305.17493" target="_blank" rel="noopener noreferrer">Curse of Recursion</a></span>
+      </div>
+      <div class="cite">
+        <div class="letter">NeurIPS 2024</div>
+        <b>Self-preference bias</b>
+        <span>LLM-судья завышает оценку текстам своего стиля (низкая перплексия = «хорошо»).
+        <a href="https://arxiv.org/abs/2410.21819" target="_blank" rel="noopener noreferrer">arxiv</a></span>
+      </div>
+      <div class="cite">
+        <div class="letter">2024–2025</div>
+        <b>Выход: копить человека, не заменять</b>
+        <span>Коллапса нет, если human-доля сохраняется; устойчивый рост — с внешним якорем 1–5%.
+        <a href="https://arxiv.org/abs/2404.01413" target="_blank" rel="noopener noreferrer">Gerstgrasser</a>
+        · <a href="https://arxiv.org/abs/2512.02472" target="_blank" rel="noopener noreferrer">R-Few</a></span>
+      </div>
+    </div>
+    <p class="verdict">
+      <strong>Вывод для Скальда:</strong>
+      модельное суждение сильнее regex, но безопасно только с внешним человеческим якорем.
+      Иначе судья тихо кодифицирует свои тики под видом «чисто и гладко» — это и есть перплексийная ловушка.
+    </p>
+  </section>
+
+  <section class="facts" aria-label="Четыре факта — кратко">
+    <div class="fact">
+      <div class="letter">A</div>
+      <b>Collapse</b>
+      <span>Рекурсия на синтетике → серый центр</span>
+    </div>
+    <div class="fact">
+      <div class="letter">B</div>
+      <b>Не неизбежен</b>
+      <span>Accumulate human, don’t replace</span>
+    </div>
+    <div class="fact">
+      <div class="letter">C</div>
+      <b>Self-preference</b>
+      <span>Писатель ≠ судья (cross-model)</span>
+    </div>
+    <div class="fact">
+      <div class="letter">D</div>
+      <b>Human anchor</b>
+      <span>Operator-gate + gold-set 1–5%</span>
+    </div>
+  </section>
+
+  <section class="principles" aria-label="Шесть принципов">
+    <div class="pr"><div class="n">01</div><b>Ban-not-prescribe</b><span>Из своего — только баны</span></div>
+    <div class="pr"><div class="n">02</div><b>Human anchor</b><span>Промоушен только оператор</span></div>
+    <div class="pr"><div class="n">03</div><b>Cross-model</b><span>Судья ≠ Writer</span></div>
+    <div class="pr"><div class="n">04</div><b>Anti-perplexity</b><span>Гладкость ≠ живость</span></div>
+    <div class="pr"><div class="n">05</div><b>Diversity alarm</b><span>Падение вариативности = сигнал</span></div>
+    <div class="pr"><div class="n">06</div><b>Accumulate</b><span>Human-корпус только растёт</span></div>
+  </section>
+
+  <footer class="bottom">
+    <div class="loop">INLINE → log → CORPUS → proposals → ops ✓ → rules → снова</div>
+    <div class="src">Канон: <a href="../docs/ANTI-COLLAPSE.md">docs/ANTI-COLLAPSE.md</a> · Skald · agent-agnostic</div>
+  </footer>
+
+</div>
+</body>
+</html>

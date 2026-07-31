@@ -64,6 +64,7 @@ python3 scripts/skald_inline.py \
 | [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) | **ссылки: Natasha · Главред · yt-dlp** |
 | [docs/YOUTUBE-INGEST.md](docs/YOUTUBE-INGEST.md) | YouTube → кандидаты gold |
 | [docs/ANTI-COLLAPSE.md](docs/ANTI-COLLAPSE.md) | anti-collapse / human-anchor |
+| **[docs/SGGA.md](docs/SGGA.md)** | **канон SEO · Geo · GenEO · AI (аббр. SGGA / СГГА)** |
 | [examples/human-gold/](examples/human-gold/) | формат gold-карточек (sample) |
 | [editorial-rules/README.md](editorial-rules/README.md) | proposed → accepted |
 
@@ -71,7 +72,7 @@ python3 scripts/skald_inline.py \
 
 - Agent: [`.cursor/agents/skald.md`](.cursor/agents/skald.md)
 - Skill: [`.cursor/skills/skald/SKILL.md`](.cursor/skills/skald/SKILL.md)
-- Command: [`.cursor/commands/skald-start.md`](.cursor/commands/skald-start.md)
+- Commands: [`.cursor/commands/skald-start.md`](.cursor/commands/skald-start.md) · [`/sgga-setup`](.cursor/commands/sgga-setup.md)
 
 `Task(skald, model: claude-opus-4-8-thinking-low)` · mode `inline` \| `corpus`.  
 Судья ≠ Writer (cross-model).
