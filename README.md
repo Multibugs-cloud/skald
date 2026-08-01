@@ -65,6 +65,7 @@ python3 scripts/skald_inline.py \
 | [docs/YOUTUBE-INGEST.md](docs/YOUTUBE-INGEST.md) | YouTube → кандидаты gold |
 | [docs/ANTI-COLLAPSE.md](docs/ANTI-COLLAPSE.md) | anti-collapse / human-anchor |
 | **[docs/SGGA.md](docs/SGGA.md)** | **канон SEO · Geo · GenEO · AI (аббр. SGGA / СГГА)** |
+| [docs/SKALD-FORM-SPEC.md](docs/SKALD-FORM-SPEC.md) | контракт skald-form + form-registry + врезка в Excalibur |
 | [examples/human-gold/](examples/human-gold/) | формат gold-карточек (sample) |
 | [editorial-rules/README.md](editorial-rules/README.md) | proposed → accepted |
 
